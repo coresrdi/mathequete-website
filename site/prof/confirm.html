@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Confirmation du compte enseignant — Mathéquête</title>
+  <meta name="description" content="Confirmation de l'adresse courriel du compte enseignant Mathéquête.">
+  <link rel="canonical" href="https://mathequete.com/prof/confirm">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="author" content="Cores RDI">
+  <meta name="theme-color" content="#01696f">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* Page courte : nav compacte pour rester lisible en portrait (Fold compris). */
+    .confirm-nav .nav-links { gap: 1rem; }
+    .confirm-hero { padding: 2.5rem 1rem 2rem; text-align: center; }
+    .confirm-hero h1 { font-size: clamp(1.45rem, 5vw, 2.2rem); margin: 0; }
+    .confirm-card {
+      max-width: 40rem;
+      margin: 0 auto;
+      background: #fff;
+      border-left: 5px solid var(--aventure-or);
+      padding: 1.4rem 1.3rem;
+      border-radius: 0.4rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+    .confirm-card h2 {
+      font-size: clamp(1.15rem, 4vw, 1.45rem);
+      margin: 0 0 0.7rem;
+    }
+    .confirm-card h2.ok { color: #2e7d32; }
+    .confirm-card h2.err { color: var(--aventure-rouge); }
+    .confirm-card ul { padding-left: 1.2rem; margin: 0.6rem 0 1rem; }
+    .confirm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 1.2rem;
+    }
+    .confirm-actions a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    @media (max-width: 600px) {
+      .confirm-actions { flex-direction: column; }
+      .confirm-actions a { width: 100%; }
+      .site-nav .logo img { height: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="site-nav confirm-nav">
+  <div class="container">
+    <a href="../index.html" class="logo" aria-label="Accueil Mathéquête">
+      <img src="../assets/logo.svg" alt="Mathéquête" height="44">
+    </a>
+    <div class="nav-links">
+      <a href="../index.html">Accueil</a>
+      <a href="../enseignants.html">Enseignants</a>
+      <a href="../support.html">Support</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero confirm-hero">
+  <div class="hero-inner">
+    <h1>Confirmation du compte enseignant</h1>
+  </div>
+</header>
+
+<main class="section" style="padding-top: 1.5rem;">
+  <div class="confirm-card">
+
+    <div id="state-loading">
+      <p class="lead">Vérification du lien en cours…</p>
+      <progress aria-label="Vérification en cours"></progress>
+    </div>
+
+    <div id="state-success" hidden>
+      <h2 class="ok">Compte confirmé</h2>
+      <p>Votre adresse courriel a été confirmée avec succès.</p>
+      <p>Vous pouvez maintenant ouvrir l’application <strong>Mathéquête Prof</strong> sur votre ordinateur et vous connecter avec vos identifiants pour configurer la double authentification.</p>
+      <div class="confirm-actions">
+        <a href="../enseignants.html" class="btn-aventure">Espace enseignants</a>
+        <a href="../support.html" class="btn-secondaire">Besoin d’aide&nbsp;?</a>
+      </div>
+    </div>
+
+    <div id="state-error" hidden>
+      <h2 class="err">Lien invalide ou expiré</h2>
+      <p id="error-message">Ce lien de confirmation n’est plus valide. Cela peut arriver si&nbsp;:</p>
+      <ul>
+        <li>Le lien a déjà été utilisé.</li>
+        <li>Le lien a expiré (durée de validité&nbsp;: 24 heures).</li>
+        <li>Le lien a été tronqué dans votre courriel.</li>
+      </ul>
+      <p>Pour obtenir un nouveau lien, ouvrez l’application Mathéquête Prof ou écrivez à
+        <a href="mailto:coresrdi@gmail.com">coresrdi@gmail.com</a>.
+      </p>
+    </div>
+
+    <div id="state-no-token" hidden>
+      <h2 class="err">Lien incomplet</h2>
+      <p>Le lien que vous avez utilisé ne contient pas de jeton de confirmation. Assurez-vous d’avoir copié le lien complet depuis votre courriel.</p>
+      <div class="confirm-actions">
+        <a href="../support.html" class="btn-secondaire">Aller au support</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>
+      <h4>Mathéquête</h4>
+      <p>Un jeu éducatif québécois pour apprendre les maths en s’amusant. Conçu par <strong>CORES RDI</strong>.</p>
+    </div>
+    <div>
+      <h4>Liens</h4>
+      <p>
+        <a href="../index.html">Accueil</a><br>
+        <a href="../enseignants.html">Enseignants</a><br>
+        <a href="../guide-prof.html">Guide école</a><br>
+        <a href="../support.html">Support</a>
+      </p>
+    </div>
+    <div>
+      <h4>Légal &amp; contact</h4>
+      <p>
+        <a href="https://coresrdi.github.io/mathequete-privacy/" target="_blank" rel="noopener">Politique de confidentialité</a><br>
+        <a href="mailto:coresrdi@gmail.com">coresrdi@gmail.com</a>
+      </p>
+    </div>
+  </div>
+  <p class="copyright">© 2026 CORES RDI — Tous droits réservés. Fait au Québec.</p>
+</footer>
+
+<script>
+  (function () {
+    'use strict';
+
+    var API_BASE = 'https://api.mathequete.com';
+    var ENDPOINT = '/api/prof/signup/confirm';
+
+    function show(id) {
+      var ids = ['state-loading', 'state-success', 'state-error', 'state-no-token'];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el) el.hidden = (ids[i] !== id);
+      }
+    }
+
+    function getTokenFromUrl() {
+      // Le worker envoie ?t=<token>. On accepte aussi ?token= par sécurité.
+      var params = new URLSearchParams(window.location.search);
+      return params.get('t') || params.get('token');
+    }
+
+    function messageErreur(data) {
+      if (!data || typeof data !== 'object') return '';
+      return data.error || data.message || '';
+    }
+
+    async function confirmerCompte(token) {
+      try {
+        var response = await fetch(API_BASE + ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: token })
+        });
+
+        var data = null;
+        try { data = await response.json(); } catch (e) { /* tolère body non-JSON */ }
+
+        if (response.ok && data && data.ok) {
+          show('state-success');
+          return;
+        }
+
+        var msg = document.getElementById('error-message');
+        var texte = messageErreur(data);
+        if (msg && texte) msg.textContent = texte;
+        show('state-error');
+      } catch (err) {
+        var msg2 = document.getElementById('error-message');
+        if (msg2) msg2.textContent = 'Connexion impossible. Vérifiez votre lien internet et rechargez la page.';
+        show('state-error');
+      }
+    }
+
+    var token = getTokenFromUrl();
+    if (!token) {
+      show('state-no-token');
+      return;
+    }
+    confirmerCompte(token);
+  })();
+</script>
+
+</body>
+</html>
