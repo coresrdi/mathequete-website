@@ -1,5 +1,7 @@
 # Sprint D1 — Setup app prof (auth + chiffrement)
 
+> **Note (24 nov. 2026) :** l'URL de production est `https://api.mathequete.com`. L'ancienne adresse `workers.dev` ne répond plus.
+
 > **Date** : 14 mai 2026
 > **Statut** : Backend prêt. Tests crypto OK (91/91 incluant vecteurs RFC 6238).
 > **Prochain** : Sprint D2 (app Tauri shell + UI).
@@ -108,10 +110,10 @@ npx wrangler deploy
 
 ```bash
 # Test santé
-curl https://mathequete-api.coresrdi.workers.dev/health
+curl https://api.mathequete.com/health
 
 # Test signup (remplace par un vrai courriel jetable)
-curl -X POST https://mathequete-api.coresrdi.workers.dev/api/prof/signup \
+curl -X POST https://api.mathequete.com/api/prof/signup \
   -H "Content-Type: application/json" \
   -d '{
     "email":"test@example.com",

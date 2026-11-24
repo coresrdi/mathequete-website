@@ -27,7 +27,7 @@
 ## Phase 3 — Stripe (~20 min)
 
 - ☐ Récupérer `pk_test_...` → mettre dans `achat.html` ligne 198
-- ☐ Configurer webhook : `https://mathequete-api.XXX.workers.dev/stripe-webhook`
+- ☐ Configurer webhook : `https://api.mathequete.com/stripe-webhook`
   - Événement : `checkout.session.completed` uniquement
 - ☐ Récupérer `whsec_...` → `npx wrangler secret put STRIPE_WEBHOOK_SECRET`
 - ☐ Activer Stripe Tax → ajouter juridiction Québec (TPS 5 %, TVQ 9,975 %)

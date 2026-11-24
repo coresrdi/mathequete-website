@@ -12,7 +12,7 @@
 //          --json > cles_forfait_12.json
 //
 //   2. Recuperer les infos du forfait :
-//        curl https://mathequete-api.coresrdi.workers.dev/api/admin/forfaits/12 ^
+//        curl https://api.mathequete.com/api/admin/forfaits/12 ^
 //          -H "X-Admin-Token: %MATHEQUETE_ADMIN_TOKEN%" > info_forfait_12.json
 //
 //   3. Generer le PDF (npx tsx pour resoudre l'import .ts) :

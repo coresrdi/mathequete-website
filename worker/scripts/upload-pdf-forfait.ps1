@@ -21,7 +21,7 @@ param(
     [Parameter(Mandatory=$true)]
     [string]$PdfPath,
 
-    [string]$ApiBase = "https://mathequete-api.coresrdi.workers.dev",
+    [string]$ApiBase = "https://api.mathequete.com",
 
     [switch]$NoEmail        # Si present, le worker n'envoie PAS d'email a l'admin
 )

@@ -23,7 +23,7 @@
 **Bascule Stripe prod + déploiement Cloudflare Pages**
 - ✅ Mode live Stripe activé (barre noire dashboard)
 - ✅ 10 produits créés en mode live (6 paliers école + 4 licences famille v4.40)
-- ✅ Webhook live configuré → `https://mathequete-api.coresrdi.workers.dev/stripe-webhook` ; événement : `checkout.session.completed`
+- ✅ Webhook live configuré (22 mai 2026) vers l'ancienne adresse `workers.dev` ; **depuis le 30 mai 2026, l'URL en vigueur est** `https://api.mathequete.com/stripe-webhook` (l'ancienne adresse ne répond plus). Événement : `checkout.session.completed`
 - ✅ Clés live poussées au Worker via `wrangler secret put`
 - ✅ 6 secrets Worker confirmés : `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `HMAC_SECRET_KEY`, `ADMIN_API_TOKEN`, `MASTER_ENCRYPTION_KEY`
 - ✅ Worker `/health` → 200 OK en production

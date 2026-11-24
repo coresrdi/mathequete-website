@@ -345,7 +345,7 @@ deploy_et_test() {
 	echo "     Événements : checkout.session.completed, payment_intent.succeeded"
 	echo "     Puis : wrangler secret put STRIPE_WEBHOOK_SECRET && wrangler deploy"
 	echo
-	echo "  7. Domaine (OPTIONNEL pour l'instant — workers.dev marche)"
+	echo "  7. Domaine : utiliser uniquement https://api.mathequete.com (l'ancienne adresse workers.dev ne répond plus)"
 	echo "     Cloudflare Registrar (~13 \$/an) ou Namecheap .xyz (~1 \$/an)"
 	echo
 	echo "  8. Resend domain vérification (BLOQUÉ tant que pas de domaine)"

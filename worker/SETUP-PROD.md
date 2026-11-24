@@ -68,12 +68,12 @@ wrangler secret list
 
 ```bash
 wrangler deploy
-# → affiche l'URL : https://mathequete-api.<account>.workers.dev
+# → l'URL à utiliser est https://api.mathequete.com (pas l'adresse workers.dev)
 ```
 
 Teste tout de suite :
 ```bash
-curl https://mathequete-api.<account>.workers.dev/api/health
+curl https://api.mathequete.com/health
 # → {"status":"ok","env":"production","ts":1736...}
 ```
 
@@ -83,7 +83,7 @@ Dashboard Stripe → **Developers → Webhooks → Add endpoint** :
 
 | Champ | Valeur |
 |---|---|
-| URL | `https://mathequete-api.<account>.workers.dev/api/stripe/webhook`<br/>(ou `https://mathequete.ca/api/stripe/webhook` une fois DNS prêt) |
+| URL | `https://api.mathequete.com/stripe-webhook` |
 | Événements | `checkout.session.completed`<br/>`payment_intent.succeeded` |
 
 Une fois créé → clique sur l'endpoint → **Signing secret → Reveal** → copie `whsec_xxx`.
@@ -113,7 +113,7 @@ Dans Stripe → bouton **Send test event** → choisis `checkout.session.complet
 
 Une fois vert, teste un envoi :
 ```bash
-curl -X POST https://mathequete-api.<account>.workers.dev/api/test-email \
+curl -X POST https://api.mathequete.com/api/test-email \
   -H "Content-Type: application/json" \
   -d '{"to":"jegra45@hotmail.com"}'
 ```
@@ -125,7 +125,7 @@ Avant de passer en `sk_live`, fais un essai avec `sk_test_xxx` :
 1. Remplace temporairement `STRIPE_SECRET_KEY` par la clé `sk_test_xxx`
 2. Crée une session :
    ```bash
-   curl -X POST https://mathequete-api.<account>.workers.dev/api/stripe/create-session \
+   curl -X POST https://api.mathequete.com/create-checkout-session \
      -H "Content-Type: application/json" \
      -d '{"tier":"classe_petite","email":"jegra45@hotmail.com"}'
    ```

@@ -1,5 +1,7 @@
 # Sprint D5 — Déploiement production
 
+> **Note (24 nov. 2026) :** toutes les commandes ci-dessous doivent viser `https://api.mathequete.com`. L'ancienne adresse `https://api.mathequete.com` ne répond plus depuis le 30 mai 2026.
+
 ## Vue d'ensemble
 
 Sprint D5 ajoute 3 protections à la production :
@@ -139,7 +141,7 @@ npx wrangler deploy
 ```
 
 Tu dois voir :
-- `Successfully deployed` avec l'URL `https://mathequete-api.coresrdi.workers.dev`
+- `Successfully deployed` avec l'URL `https://api.mathequete.com`
 - Les nouvelles migrations apparaissent dans les logs si automatiques (sinon appliquées manuellement à l'étape 1)
 
 ---
@@ -151,7 +153,7 @@ Tu dois voir :
 ```powershell
 # 11 tentatives en moins de 60 sec → la 11e doit renvoyer 429
 for ($i=1; $i -le 11; $i++) {
-  curl -X POST https://mathequete-api.coresrdi.workers.dev/api/prof/login `
+  curl -X POST https://api.mathequete.com/api/prof/login `
     -H "Content-Type: application/json" `
     -d '{"email":"test@invalid.local","password":"wrong"}'
   Write-Host ""
@@ -170,7 +172,7 @@ Si tu as un compte de test avec une licence active et un device_hash autorisé :
 
 ```powershell
 # Push 1 élève avec payload
-curl -X POST https://mathequete-api.coresrdi.workers.dev/api/stats/push `
+curl -X POST https://api.mathequete.com/api/stats/push `
   -H "Content-Type: application/json" `
   -d '{
     "code_brut": "TON-CODE-BRUT",
@@ -198,7 +200,7 @@ Tu dois voir : `payload_json=NULL`, `pc_len > 0`, `payload_kdf='hkdf_sha256_mast
 Puis GET pour confirmer déchiffrement :
 
 ```powershell
-curl "https://mathequete-api.coresrdi.workers.dev/api/stats/classe/TON-LICENCE-ID?code_brut=TON-CODE-BRUT&device_hash=TON-DEVICE-HASH"
+curl "https://api.mathequete.com/api/stats/classe/TON-LICENCE-ID?code_brut=TON-CODE-BRUT&device_hash=TON-DEVICE-HASH"
 ```
 
 Le `payload_json` retourné doit contenir `{"detail": "test D5 chiffrement at-rest"}` (déchiffré).

@@ -77,15 +77,11 @@ npx wrangler secret put RESEND_API_KEY            # re_...
 npx wrangler deploy
 ```
 
-Sortie attendue :
-```
-Published mathequete-api (X.XX sec)
-  https://mathequete-api.VOTRE-COMPTE.workers.dev
-```
+Wrangler peut encore afficher une URL `*.workers.dev` : **ne pas l'utiliser**. Depuis le 30 mai 2026, seule `https://api.mathequete.com` est en service (l'ancienne adresse retourne l'erreur 1042).
 
 Vérifier que c'est en ligne :
 ```bash
-curl https://mathequete-api.VOTRE-COMPTE.workers.dev/health
+curl https://api.mathequete.com/health
 # → {"status":"ok","env":"production","ts":...}
 ```
 
@@ -109,7 +105,6 @@ Une fois `mathequete.com` acheté chez Cloudflare Registrar (voir DOMAIN-SETUP.m
 Dans `achat.html` :
 ```js
 const API_URL = 'https://api.mathequete.com';
-// (ou en dev : 'https://mathequete-api.VOTRE-COMPTE.workers.dev')
 ```
 
 ## 10. Quotas gratuits Cloudflare

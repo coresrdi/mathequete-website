@@ -1,8 +1,10 @@
 # Runbook Production — Mathéquête API Worker
 
-**Dernière mise à jour :** 13 mai 2026
+**Dernière mise à jour :** 24 novembre 2026
 **Auteur :** Setup initial (Cores RDI)
 **Version Worker :** v1.0 (premier flux E2E validé)
+
+> **URL de production :** `https://api.mathequete.com`. L'ancienne adresse `https://mathequete-api.coresrdi.workers.dev` ne répond plus depuis la migration du 30 mai 2026 (erreur Cloudflare 1042). Ne pas la réactiver et ne pas la garder en secours.
 
 ---
 
@@ -29,9 +31,9 @@ Acheteur → Stripe Checkout → Webhook → Cloudflare Worker → D1 (SQLite) +
 
 | Élément | Valeur |
 |---|---|
-| Worker URL | `https://mathequete-api.coresrdi.workers.dev` |
+| Worker URL | `https://api.mathequete.com` |
 | Worker name | `mathequete-api` |
-| Subdomain CF | `coresrdi.workers.dev` |
+| Domaine custom | `api.mathequete.com` (l'ancienne adresse `*.workers.dev` est hors service) |
 | Account ID CF | `5b900ac6492c6f6df7b5a483edad56a1` |
 | D1 database ID | `e3c52431-082b-463f-b6d3-bd777e76dc97` |
 | D1 database name | `mathequete-db` |
@@ -74,7 +76,7 @@ Tous les secrets sont stockés en **double** :
 | `STRIPE_API_VERSION` | `"2024-12-18.acacia"` | Stripe annonce nouvelle version stable |
 | `RESEND_FROM_EMAIL` | `"onboarding@resend.dev"` | Domaine mathequete.ca acheté + vérifié sur Resend |
 | `RESEND_FROM_NAME` | `"Mathéquête"` | jamais |
-| `PUBLIC_SITE_URL` | `"https://mathequete-api.coresrdi.workers.dev"` | Domaine mathequete.ca acheté + DNS configuré |
+| `PUBLIC_SITE_URL` | `"https://mathequete.com"` | déjà en production |
 
 ---
 
@@ -193,7 +195,7 @@ Ouvre navigateur → Allow access → retour terminal "Successfully logged in".
 ### 6.1 Générer une session checkout
 
 ```bash
-curl -X POST https://mathequete-api.coresrdi.workers.dev/create-checkout-session \
+curl -X POST https://api.mathequete.com/create-checkout-session \
   -H "Content-Type: application/json" \
   -d '{"tier":"classe_petite"}'
 ```
@@ -242,7 +244,7 @@ wrangler d1 execute mathequete-db --remote --command="SELECT * FROM emails_envoy
 
 ### 7.1 Webhook retourne 404 Not Found
 **Cause :** URL du webhook dans Stripe incorrecte.
-**Bonne URL :** `https://mathequete-api.coresrdi.workers.dev/stripe-webhook` (un seul tiret, pas `/api/stripe/webhook`)
+**Bonne URL :** `https://api.mathequete.com/stripe-webhook` (un seul tiret, pas `/api/stripe/webhook`)
 **Fix :** Modifier la destination dans Stripe Dashboard → Webhooks.
 
 ### 7.2 Webhook retourne 400 "Signature invalide"
